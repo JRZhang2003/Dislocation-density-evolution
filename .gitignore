@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.pyuser/
+.venv/
+venv/
+
+artifacts/datasets/
+artifacts/runs/
+

@@ -1,0 +1,71 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "dataset": {
+    "path": "artifacts/datasets/dislocation_velocity.npz",
+    "target_key": "v",
+    "test_ratio": 0.1,
+    "val_ratio": 0.1,
+    "batch_size": 16384,
+    "num_workers": 64,
+    "pin_memory": true,
+    "normalize_inner_features": true,
+    "normalize_primitive_neighbors": false
+  },
+  "features": {
+    "box_lx": 256.0,
+    "box_ly": 256.0,
+    "max_moment_order": 3,
+    "k_nearest": 8,
+    "core_radius": 0.001,
+    "signed_short_range": true,
+    "short_range_mode": "primitive",
+    "primitive_coordinate_scale": "box",
+    "primitive_r2_transform": "log_box",
+    "chunk_size": 8192
+  },
+  "model": {
+    "detector_type": "neighbor_deepset",
+    "hidden_dim": 384,
+    "depth": 3,
+    "dropout": 0.02,
+    "activation": "silu",
+    "token_hidden_dim": 192,
+    "token_depth": 4,
+    "token_out_dim": 64,
+    "use_log_r2": true,
+    "use_geometric_token_features": true,
+    "angular_order": 4,
+    "radial_rbf_dim": 16,
+    "radial_log_min": -12.5,
+    "radial_log_max": -0.7,
+    "token_eps": 1e-12,
+    "init_w_ext": 1.0,
+    "init_w_inner": 1.0,
+    "use_feature_gates": true,
+    "gate_init": 0.98
+  },
+  "train": {
+    "epochs": 240,
+    "lr": 0.001,
+    "weight_decay": 5e-06,
+    "grad_clip_norm": 10.0,
+    "log_every": 20,
+    "amp": true,
+    "w_l1_sparse": 1e-7,
+    "w_gate_sparse": 1e-5,
+    "loss": {
+      "name": "huber",
+      "huber_delta": 0.75
+    },
+    "stratified_sampling": {
+      "enabled": true,
+      "num_bins": 32,
+      "power": 1.0,
+      "use_abs": false
+    }
+  },
+  "analysis": {
+    "importance_top_k": 32
+  }
+}

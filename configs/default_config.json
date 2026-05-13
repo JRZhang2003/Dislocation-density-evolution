@@ -1,0 +1,53 @@
+﻿{
+  "seed": 42,
+  "device": "cuda",
+  "dataset": {
+    "path": "artifacts/datasets/dislocation_velocity.npz",
+    "test_ratio": 0.1,
+    "val_ratio": 0.1,
+    "batch_size": 8192,
+    "num_workers": 32,
+    "pin_memory": true,
+    "prefetch_factor": 4,
+    "persistent_workers": true,
+    "normalize_keys": [
+      "x_geom",
+      "y_geom",
+      "tau_ext"
+    ]
+  },
+  "model": {
+    "fourier_order": 3,
+    "hidden_dim": 160,
+    "depth": 2,
+    "dropout": 0.03
+  },
+  "train": {
+    "epochs": 180,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "grad_clip_norm": 10.0,
+    "log_every": 20,
+    "amp": true,
+    "w_l1_sparse": 1e-6,
+    "w_asymptotic": 1e-3,
+    "asymptotic_r2_threshold": 10000.0,
+    "loss": {
+      "name": "huber",
+      "huber_delta": 0.75,
+      "charbonnier_eps": 0.001
+    },
+    "scheduler": {
+      "name": "warmup_cosine",
+      "warmup_epochs": 12,
+      "warmup_init_ratio": 0.2,
+      "min_lr_ratio": 0.03
+    },
+    "stratified_sampling": {
+      "enabled": true,
+      "num_bins": 24,
+      "power": 1.0,
+      "use_abs": false
+    }
+  }
+}
